@@ -1,26 +1,311 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --voca-bg: #000000;
+  --voca-fg: #ffffff;
+  --voca-muted: rgba(255, 255, 255, 0.45);
+  --voca-orange: #ff5f1f;
+  --voca-red: #d22b2b;
+  --voca-glass: rgba(255, 255, 255, 0.03);
+  --voca-glass-border: rgba(255, 95, 31, 0.12);
+  --voca-glow-orange: rgba(255, 95, 31, 0.35);
+  --voca-glow-red: rgba(210, 43, 43, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-voca);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100%;
+  background: var(--voca-bg);
+  color: var(--voca-fg);
+  font-family: var(--font-voca), system-ui, sans-serif;
+}
+
+.voca-shell {
+  background:
+    radial-gradient(
+      ellipse 70% 45% at 50% 0%,
+      rgba(255, 95, 31, 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 50% 100%,
+      rgba(210, 43, 43, 0.06),
+      transparent 60%
+    ),
+    var(--voca-bg);
+}
+
+.voca-glass {
+  border-radius: 2rem;
+  border: 1px solid var(--voca-glass-border);
+  background: var(--voca-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6) inset,
+    0 24px 80px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(255, 95, 31, 0.04);
+  min-height: min(72vh, 640px);
+}
+
+.voca-wordmark {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: lowercase;
+  color: var(--voca-fg);
+}
+
+.voca-orb-wrap {
+  width: min(80vw, 320px);
+  height: min(52vw, 220px);
+}
+
+/* SVG/CSS waveform — explicit brand colors (Lottie shape fills often render gray) */
+.voca-waveform {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  height: 120px;
+  width: 100%;
+  --pulse-min: 0.72;
+  --pulse-max: 1;
+}
+
+.voca-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.voca-bar {
+  width: 14px;
+  border-radius: 999px;
+  transform-origin: bottom center;
+  animation: voca-bar-pulse var(--pulse-duration, 2.8s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.voca-bar-orange {
+  background-color: var(--voca-orange);
+  box-shadow: 0 0 12px rgba(255, 95, 31, 0.35);
+}
+
+.voca-bar-red {
+  background-color: var(--voca-red);
+  box-shadow: 0 0 10px rgba(210, 43, 43, 0.3);
+}
+
+.voca-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: voca-dot-pulse var(--pulse-duration, 2.8s) ease-in-out infinite;
+}
+
+.voca-dot-orange {
+  background-color: var(--voca-orange);
+}
+
+.voca-dot-red {
+  background-color: var(--voca-red);
+}
+
+.voca-waveform-idle {
+  --pulse-duration: 2.8s;
+  --pulse-min: 0.78;
+  --pulse-max: 0.95;
+}
+
+.voca-waveform-listening {
+  --pulse-duration: 1.15s;
+  --pulse-min: 0.68;
+  --pulse-max: 1.08;
+}
+
+.voca-waveform-speaking {
+  --pulse-duration: 0.62s;
+  --pulse-min: 0.62;
+  --pulse-max: calc(1.18 * var(--voca-volume, 1));
+}
+
+.voca-orb-speaking .voca-waveform {
+  transform: scale(1.04);
+  transition: transform 0.4s ease;
+}
+
+@keyframes voca-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(var(--pulse-min));
+  }
+  50% {
+    transform: scaleY(var(--pulse-max));
+  }
+}
+
+@keyframes voca-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.voca-orb-glow {
+  position: absolute;
+  inset: -8% -12%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 50%,
+    var(--voca-glow-orange) 0%,
+    var(--voca-glow-red) 35%,
+    transparent 70%
+  );
+  animation: voca-glow-pulse 0.9s ease-in-out infinite;
+}
+
+.voca-orb-speaking {
+  filter: drop-shadow(0 0 32px var(--voca-glow-orange))
+    drop-shadow(0 0 48px var(--voca-glow-red));
+}
+
+.voca-orb-listening {
+  filter: drop-shadow(0 0 20px rgba(255, 95, 31, 0.18));
+}
+
+@keyframes voca-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.voca-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  transition: color 0.3s ease;
+}
+
+.voca-status-idle {
+  color: var(--voca-muted);
+}
+
+.voca-status-active {
+  color: var(--voca-fg);
+}
+
+.voca-status-speaking {
+  color: var(--voca-orange);
+}
+
+.voca-caption {
+  color: var(--voca-fg);
+  text-shadow: 0 0 24px rgba(255, 95, 31, 0.2);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+}
+
+.voca-btn {
+  min-width: 10rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease,
+    opacity 0.25s ease;
+}
+
+.voca-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.voca-btn-primary {
+  border: 1px solid rgba(255, 95, 31, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 95, 31, 0.22) 0%,
+    rgba(210, 43, 43, 0.14) 100%
+  );
+  color: var(--voca-fg);
+  box-shadow: 0 0 24px rgba(255, 95, 31, 0.12);
+}
+
+.voca-btn-primary:hover:not(:disabled) {
+  border-color: rgba(255, 95, 31, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 95, 31, 0.32) 0%,
+    rgba(210, 43, 43, 0.22) 100%
+  );
+  box-shadow: 0 0 32px rgba(255, 95, 31, 0.22);
+}
+
+.voca-btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--voca-muted);
+}
+
+.voca-btn-secondary:hover {
+  border-color: rgba(210, 43, 43, 0.35);
+  color: var(--voca-fg);
+}
+
+.voca-hint {
+  color: var(--voca-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.voca-error {
+  color: var(--voca-red);
+  font-size: 0.875rem;
+}
+
+.voca-loading {
+  color: var(--voca-muted);
+  font-size: 0.875rem;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
 }
