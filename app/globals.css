@@ -309,3 +309,107 @@ body {
   text-transform: lowercase;
   letter-spacing: 0.04em;
 }
+
+.voca-accent-card {
+  min-height: auto;
+}
+
+.voca-accent-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 95, 31, 0.2);
+  background: rgba(255, 95, 31, 0.06);
+  color: var(--voca-fg);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.voca-accent-option:hover {
+  border-color: rgba(255, 95, 31, 0.45);
+  background: rgba(255, 95, 31, 0.12);
+}
+
+.voca-accent-option:active {
+  transform: scale(0.99);
+}
+
+.voca-accent-option-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+
+.voca-accent-option-sub {
+  font-size: 0.75rem;
+  color: var(--voca-muted);
+  text-transform: lowercase;
+}
+
+.voca-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.voca-modal-card {
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--voca-glass-border);
+  background: rgba(12, 12, 12, 0.96);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.voca-modal-close {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--voca-fg);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.voca-modal-close:hover {
+  border-color: rgba(255, 95, 31, 0.35);
+}
+
+.voca-radio-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.voca-radio-row:has(.voca-radio-input:checked) {
+  border-color: rgba(255, 95, 31, 0.35);
+  background: rgba(255, 95, 31, 0.06);
+}
+
+.voca-radio-input {
+  margin-top: 0.2rem;
+  accent-color: var(--voca-orange);
+}

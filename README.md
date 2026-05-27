@@ -52,6 +52,10 @@ A premium, voice-first AI companion built with Next.js and the [Vapi Web SDK](ht
 
 The app uses assistant ID `4ab8a620-18df-4731-b8ab-dbcf4de73416`. Change it in `app/page.tsx` if you use a different assistant.
 
+## Design documentation
+
+See **[docs/DESIGN.md](docs/DESIGN.md)** for the end-to-end product/architecture spec and a practical guide on **pitch, rate, accent, and language** (Clara voice on Vapi).
+
 ## Project structure
 
 | Path | Purpose |

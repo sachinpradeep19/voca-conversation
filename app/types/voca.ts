@@ -1,8 +1,36 @@
+import type { AssistantOverrides } from "@vapi-ai/web/dist/api";
+
 export type ConversationState =
   | "ended"
   | "connecting"
   | "listening"
   | "speaking";
+
+export type Accent = "american" | "indian";
+
+export const ACCENT_STORAGE_KEY = "voca-accent";
+
+export function isAccent(value: string | null): value is Accent {
+  return value === "american" || value === "indian";
+}
+
+export function voiceLabelForAccent(accent: Accent): string {
+  return accent === "american" ? "Clara" : "Sagar";
+}
+
+/** Vapi voice override per accent (same assistant, different TTS voice). */
+export function assistantOverridesForAccent(
+  accent: Accent,
+): AssistantOverrides {
+  const voice =
+    accent === "american"
+      ? { provider: "vapi" as const, voiceId: "Clara" }
+      : { provider: "vapi" as const, voiceId: "Sagar", speed: 0.9 };
+
+  return {
+    voice: voice as unknown as AssistantOverrides["voice"],
+  };
+}
 
 export type LottieAnimations = {
   idle: object;

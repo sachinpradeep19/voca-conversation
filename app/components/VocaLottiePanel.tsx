@@ -8,6 +8,7 @@ type VocaLottiePanelProps = {
   caption: string | null;
   statusLabel: string;
   volumeLevel?: number;
+  accentLabel?: string;
 };
 
 function statusClass(state: ConversationState): string {
@@ -21,6 +22,7 @@ export default function VocaLottiePanel({
   caption,
   statusLabel,
   volumeLevel = 0,
+  accentLabel,
 }: VocaLottiePanelProps) {
   const isSpeaking = state === "speaking";
   const isListening = state === "listening";
@@ -32,7 +34,13 @@ export default function VocaLottiePanel({
       aria-live="polite"
       aria-label="voca voice companion"
     >
-      <p className="voca-wordmark mb-8">voca</p>
+      <p className="voca-wordmark mb-2">voca</p>
+      {accentLabel && (
+        <p className="voca-hint mb-6 text-[10px] tracking-[0.2em] uppercase">
+          {accentLabel}
+        </p>
+      )}
+      {!accentLabel && <div className="mb-8" />}
 
       <div
         className={`voca-orb-wrap relative flex items-center justify-center transition-all duration-500 ease-out ${

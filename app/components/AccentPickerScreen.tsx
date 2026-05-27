@@ -1,0 +1,42 @@
+"use client";
+
+import type { Accent } from "@/app/types/voca";
+
+type AccentPickerScreenProps = {
+  onSelect: (accent: Accent) => void;
+};
+
+export default function AccentPickerScreen({ onSelect }: AccentPickerScreenProps) {
+  return (
+    <div className="voca-shell flex min-h-full flex-1 flex-col items-center justify-center px-4 py-8">
+      <section className="voca-glass voca-accent-card w-full max-w-md px-6 py-10 sm:px-10">
+        <p className="voca-wordmark mb-2 text-center">voca</p>
+        <h1 className="mb-2 text-center text-lg font-medium tracking-wide text-white">
+          choose your voice
+        </h1>
+        <p className="voca-hint mb-8 text-center">
+          pick the accent you prefer. you can change this anytime in settings.
+        </p>
+
+        <div className="flex flex-col gap-3">
+          <button
+            type="button"
+            className="voca-accent-option"
+            onClick={() => onSelect("american")}
+          >
+            <span className="voca-accent-option-title">american</span>
+            <span className="voca-accent-option-sub">voice: Clara</span>
+          </button>
+          <button
+            type="button"
+            className="voca-accent-option"
+            onClick={() => onSelect("indian")}
+          >
+            <span className="voca-accent-option-title">indian</span>
+            <span className="voca-accent-option-sub">voice: Sagar</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
