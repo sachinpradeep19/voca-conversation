@@ -44,6 +44,16 @@ body {
     var(--voca-bg);
 }
 
+.voca-theme-light {
+  --voca-bg: #f6f6f7;
+  --voca-fg: #121212;
+  --voca-muted: rgba(18, 18, 18, 0.58);
+  --voca-glass: rgba(255, 255, 255, 0.74);
+  --voca-glass-border: rgba(18, 18, 18, 0.1);
+  --voca-glow-orange: rgba(255, 95, 31, 0.2);
+  --voca-glow-red: rgba(210, 43, 43, 0.16);
+}
+
 .voca-glass {
   border-radius: 2rem;
   border: 1px solid var(--voca-glass-border);
@@ -62,6 +72,10 @@ body {
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: lowercase;
+  color: var(--voca-fg);
+}
+
+.voca-title {
   color: var(--voca-fg);
 }
 
@@ -412,4 +426,57 @@ body {
 .voca-radio-input {
   margin-top: 0.2rem;
   accent-color: var(--voca-orange);
+}
+
+.voca-theme-toggle {
+  min-width: 8.5rem;
+}
+
+.voca-theme-light .voca-glass {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 24px 64px rgba(0, 0, 0, 0.12),
+    0 0 48px rgba(255, 95, 31, 0.05);
+}
+
+.voca-theme-light .voca-btn-primary {
+  color: #1b1b1b;
+}
+
+.voca-theme-light .voca-btn-secondary {
+  border-color: rgba(18, 18, 18, 0.18);
+  color: rgba(18, 18, 18, 0.65);
+}
+
+.voca-theme-light .voca-btn-secondary:hover {
+  border-color: rgba(255, 95, 31, 0.45);
+  color: #121212;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.voca-theme-light .voca-modal-overlay {
+  background: rgba(246, 246, 247, 0.65);
+}
+
+.voca-theme-light .voca-modal-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(18, 18, 18, 0.1);
+}
+
+.voca-theme-light .voca-modal-close {
+  border-color: rgba(18, 18, 18, 0.16);
+  color: #121212;
+}
+
+.voca-theme-light .voca-radio-row {
+  border-color: rgba(18, 18, 18, 0.1);
+  background: rgba(18, 18, 18, 0.03);
+}
+
+.voca-theme-light .voca-wordmark,
+.voca-theme-light .voca-status-active,
+.voca-theme-light .voca-caption,
+.voca-theme-light .voca-modal-card h2,
+.voca-theme-light .voca-radio-row .block {
+  color: #121212;
 }

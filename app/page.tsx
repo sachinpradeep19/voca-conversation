@@ -15,15 +15,29 @@ import {
 } from "@/app/types/voca";
 
 const ASSISTANT_ID = "4ab8a620-18df-4731-b8ab-dbcf4de73416";
+const THEME_STORAGE_KEY = "voca-theme";
+type ThemeMode = "dark" | "light";
 
 export default function Home() {
   const vapiRef = useRef<Vapi | null>(null);
   const { accent, setAccent, hydrated, hasAccent } = useAccentPreference();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [state, setState] = useState<ConversationState>("ended");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
   const [caption, setCaption] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [volumeLevel, setVolumeLevel] = useState(0);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     const publicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
@@ -140,16 +154,30 @@ export default function Home() {
     setCaption(null);
   }, []);
 
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  }, []);
+
   if (!hydrated) {
     return (
-      <div className="voca-shell flex min-h-full flex-1 items-center justify-center">
+      <div
+        className={`voca-shell flex min-h-full flex-1 items-center justify-center ${
+          theme === "light" ? "voca-theme-light" : ""
+        }`}
+      >
         <p className="voca-loading">loading…</p>
       </div>
     );
   }
 
   if (!hasAccent || !accent) {
-    return <AccentPickerScreen onSelect={setAccent} />;
+    return (
+      <AccentPickerScreen
+        onSelect={setAccent}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
   }
 
   const selectedAccent = accent;
@@ -158,7 +186,11 @@ export default function Home() {
   const statusLabel = statusLabelForState(state);
 
   return (
-    <div className="voca-shell relative flex min-h-full flex-1 flex-col">
+    <div
+      className={`voca-shell relative flex min-h-full flex-1 flex-col ${
+        theme === "light" ? "voca-theme-light" : ""
+      }`}
+    >
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6">
         <VocaLottiePanel
           state={state}
@@ -199,6 +231,13 @@ export default function Home() {
             className="voca-btn voca-btn-secondary"
           >
             settings
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="voca-btn voca-btn-secondary voca-theme-toggle"
+          >
+            {theme === "dark" ? "light mode" : "dark mode"}
           </button>
         </div>
 

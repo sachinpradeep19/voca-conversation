@@ -4,14 +4,24 @@ import type { Accent } from "@/app/types/voca";
 
 type AccentPickerScreenProps = {
   onSelect: (accent: Accent) => void;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
 };
 
-export default function AccentPickerScreen({ onSelect }: AccentPickerScreenProps) {
+export default function AccentPickerScreen({
+  onSelect,
+  theme,
+  onToggleTheme,
+}: AccentPickerScreenProps) {
   return (
-    <div className="voca-shell flex min-h-full flex-1 flex-col items-center justify-center px-4 py-8">
+    <div
+      className={`voca-shell flex min-h-full flex-1 flex-col items-center justify-center px-4 py-8 ${
+        theme === "light" ? "voca-theme-light" : ""
+      }`}
+    >
       <section className="voca-glass voca-accent-card w-full max-w-md px-6 py-10 sm:px-10">
         <p className="voca-wordmark mb-2 text-center">voca</p>
-        <h1 className="mb-2 text-center text-lg font-medium tracking-wide text-white">
+        <h1 className="mb-2 text-center text-lg font-medium tracking-wide voca-title">
           choose your voice
         </h1>
         <p className="voca-hint mb-8 text-center">
@@ -34,6 +44,16 @@ export default function AccentPickerScreen({ onSelect }: AccentPickerScreenProps
           >
             <span className="voca-accent-option-title">indian</span>
             <span className="voca-accent-option-sub">voice: Sagar</span>
+          </button>
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="voca-btn voca-btn-secondary voca-theme-toggle"
+          >
+            {theme === "dark" ? "light mode" : "dark mode"}
           </button>
         </div>
       </section>
