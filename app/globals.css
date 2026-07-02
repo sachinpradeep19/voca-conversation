@@ -4,12 +4,12 @@
   --voca-bg: #000000;
   --voca-fg: #ffffff;
   --voca-muted: rgba(255, 255, 255, 0.45);
-  --voca-orange: #ff5f1f;
-  --voca-red: #d22b2b;
+  --voca-blue: #2b2d6e;
+  --voca-yellow: #ffcc22;
   --voca-glass: rgba(255, 255, 255, 0.03);
-  --voca-glass-border: rgba(255, 95, 31, 0.12);
-  --voca-glow-orange: rgba(255, 95, 31, 0.35);
-  --voca-glow-red: rgba(210, 43, 43, 0.25);
+  --voca-glass-border: rgba(43, 45, 110, 0.12);
+  --voca-glow-blue: rgba(43, 45, 110, 0.35);
+  --voca-glow-yellow: rgba(255, 204, 34, 0.25);
 }
 
 @theme inline {
@@ -33,12 +33,12 @@ body {
   background:
     radial-gradient(
       ellipse 70% 45% at 50% 0%,
-      rgba(255, 95, 31, 0.08),
+      rgba(43, 45, 110, 0.08),
       transparent 65%
     ),
     radial-gradient(
       ellipse 50% 35% at 50% 100%,
-      rgba(210, 43, 43, 0.06),
+      rgba(255, 204, 34, 0.06),
       transparent 60%
     ),
     var(--voca-bg);
@@ -50,8 +50,8 @@ body {
   --voca-muted: rgba(18, 18, 18, 0.58);
   --voca-glass: rgba(255, 255, 255, 0.74);
   --voca-glass-border: rgba(18, 18, 18, 0.1);
-  --voca-glow-orange: rgba(255, 95, 31, 0.2);
-  --voca-glow-red: rgba(210, 43, 43, 0.16);
+  --voca-glow-blue: rgba(43, 45, 110, 0.2);
+  --voca-glow-yellow: rgba(255, 204, 34, 0.16);
 }
 
 .voca-glass {
@@ -63,7 +63,7 @@ body {
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.6) inset,
     0 24px 80px rgba(0, 0, 0, 0.8),
-    0 0 60px rgba(255, 95, 31, 0.04);
+    0 0 60px rgba(43, 45, 110, 0.04);
   min-height: min(72vh, 640px);
 }
 
@@ -111,14 +111,14 @@ body {
   will-change: transform;
 }
 
-.voca-bar-orange {
-  background-color: var(--voca-orange);
-  box-shadow: 0 0 12px rgba(255, 95, 31, 0.35);
+.voca-bar-blue {
+  background-color: var(--voca-blue);
+  box-shadow: 0 0 12px rgba(43, 45, 110, 0.35);
 }
 
-.voca-bar-red {
-  background-color: var(--voca-red);
-  box-shadow: 0 0 10px rgba(210, 43, 43, 0.3);
+.voca-bar-yellow {
+  background-color: var(--voca-yellow);
+  box-shadow: 0 0 10px rgba(255, 204, 34, 0.3);
 }
 
 .voca-dot {
@@ -128,12 +128,12 @@ body {
   animation: voca-dot-pulse var(--pulse-duration, 2.8s) ease-in-out infinite;
 }
 
-.voca-dot-orange {
-  background-color: var(--voca-orange);
+.voca-dot-blue {
+  background-color: var(--voca-blue);
 }
 
-.voca-dot-red {
-  background-color: var(--voca-red);
+.voca-dot-yellow {
+  background-color: var(--voca-yellow);
 }
 
 .voca-waveform-idle {
@@ -187,20 +187,20 @@ body {
   pointer-events: none;
   background: radial-gradient(
     ellipse 80% 70% at 50% 50%,
-    var(--voca-glow-orange) 0%,
-    var(--voca-glow-red) 35%,
+    var(--voca-glow-blue) 0%,
+    var(--voca-glow-yellow) 35%,
     transparent 70%
   );
   animation: voca-glow-pulse 0.9s ease-in-out infinite;
 }
 
 .voca-orb-speaking {
-  filter: drop-shadow(0 0 32px var(--voca-glow-orange))
-    drop-shadow(0 0 48px var(--voca-glow-red));
+  filter: drop-shadow(0 0 32px var(--voca-glow-blue))
+    drop-shadow(0 0 48px var(--voca-glow-yellow));
 }
 
 .voca-orb-listening {
-  filter: drop-shadow(0 0 20px rgba(255, 95, 31, 0.18));
+  filter: drop-shadow(0 0 20px rgba(43, 45, 110, 0.18));
 }
 
 @keyframes voca-glow-pulse {
@@ -232,12 +232,12 @@ body {
 }
 
 .voca-status-speaking {
-  color: var(--voca-orange);
+  color: var(--voca-blue);
 }
 
 .voca-caption {
   color: var(--voca-fg);
-  text-shadow: 0 0 24px rgba(255, 95, 31, 0.2);
+  text-shadow: 0 0 24px rgba(43, 45, 110, 0.2);
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -275,24 +275,24 @@ body {
 }
 
 .voca-btn-primary {
-  border: 1px solid rgba(255, 95, 31, 0.45);
+  border: 1px solid rgba(43, 45, 110, 0.45);
   background: linear-gradient(
     135deg,
-    rgba(255, 95, 31, 0.22) 0%,
-    rgba(210, 43, 43, 0.14) 100%
+    rgba(43, 45, 110, 0.22) 0%,
+    rgba(255, 204, 34, 0.14) 100%
   );
   color: var(--voca-fg);
-  box-shadow: 0 0 24px rgba(255, 95, 31, 0.12);
+  box-shadow: 0 0 24px rgba(43, 45, 110, 0.12);
 }
 
 .voca-btn-primary:hover:not(:disabled) {
-  border-color: rgba(255, 95, 31, 0.65);
+  border-color: rgba(43, 45, 110, 0.65);
   background: linear-gradient(
     135deg,
-    rgba(255, 95, 31, 0.32) 0%,
-    rgba(210, 43, 43, 0.22) 100%
+    rgba(43, 45, 110, 0.32) 0%,
+    rgba(255, 204, 34, 0.22) 100%
   );
-  box-shadow: 0 0 32px rgba(255, 95, 31, 0.22);
+  box-shadow: 0 0 32px rgba(43, 45, 110, 0.22);
 }
 
 .voca-btn-secondary {
@@ -302,7 +302,7 @@ body {
 }
 
 .voca-btn-secondary:hover {
-  border-color: rgba(210, 43, 43, 0.35);
+  border-color: rgba(255, 204, 34, 0.35);
   color: var(--voca-fg);
 }
 
@@ -313,7 +313,7 @@ body {
 }
 
 .voca-error {
-  color: var(--voca-red);
+  color: var(--voca-yellow);
   font-size: 0.875rem;
 }
 
@@ -336,8 +336,8 @@ body {
   width: 100%;
   padding: 1rem 1.25rem;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 95, 31, 0.2);
-  background: rgba(255, 95, 31, 0.06);
+  border: 1px solid rgba(43, 45, 110, 0.2);
+  background: rgba(43, 45, 110, 0.06);
   color: var(--voca-fg);
   cursor: pointer;
   text-align: left;
@@ -348,8 +348,8 @@ body {
 }
 
 .voca-accent-option:hover {
-  border-color: rgba(255, 95, 31, 0.45);
-  background: rgba(255, 95, 31, 0.12);
+  border-color: rgba(43, 45, 110, 0.45);
+  background: rgba(43, 45, 110, 0.12);
 }
 
 .voca-accent-option:active {
@@ -403,7 +403,7 @@ body {
 }
 
 .voca-modal-close:hover {
-  border-color: rgba(255, 95, 31, 0.35);
+  border-color: rgba(43, 45, 110, 0.35);
 }
 
 .voca-radio-row {
@@ -419,13 +419,13 @@ body {
 }
 
 .voca-radio-row:has(.voca-radio-input:checked) {
-  border-color: rgba(255, 95, 31, 0.35);
-  background: rgba(255, 95, 31, 0.06);
+  border-color: rgba(43, 45, 110, 0.35);
+  background: rgba(43, 45, 110, 0.06);
 }
 
 .voca-radio-input {
   margin-top: 0.2rem;
-  accent-color: var(--voca-orange);
+  accent-color: var(--voca-blue);
 }
 
 .voca-theme-toggle {
@@ -436,7 +436,7 @@ body {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.6) inset,
     0 24px 64px rgba(0, 0, 0, 0.12),
-    0 0 48px rgba(255, 95, 31, 0.05);
+    0 0 48px rgba(43, 45, 110, 0.05);
 }
 
 .voca-theme-light .voca-btn-primary {
@@ -449,7 +449,7 @@ body {
 }
 
 .voca-theme-light .voca-btn-secondary:hover {
-  border-color: rgba(255, 95, 31, 0.45);
+  border-color: rgba(43, 45, 110, 0.45);
   color: #121212;
   background: rgba(255, 255, 255, 0.65);
 }

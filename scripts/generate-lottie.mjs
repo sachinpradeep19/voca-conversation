@@ -4,19 +4,19 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const ORANGE = [1, 0.373, 0.122, 1];
-const RED = [0.824, 0.169, 0.169, 1];
-const DOT_ORANGE = [1, 0.42, 0.15, 1];
-const DOT_RED = [0.9, 0.2, 0.2, 1];
+const BLUE = [0.169, 0.176, 0.431, 1];
+const YELLOW = [1, 0.8, 0.133, 1];
+const DOT_BLUE = [0.2, 0.21, 0.5, 1];
+const DOT_YELLOW = [1, 0.85, 0.2, 1];
 
 const BARS = [
-  { x: -84, h: 48, c: ORANGE, dot: true, dc: DOT_ORANGE },
-  { x: -56, h: 72, c: RED, dot: false },
-  { x: -28, h: 96, c: ORANGE, dot: true, dc: DOT_ORANGE },
-  { x: 0, h: 120, c: RED, dot: false },
-  { x: 28, h: 88, c: ORANGE, dot: true, dc: DOT_RED },
-  { x: 56, h: 64, c: RED, dot: false },
-  { x: 84, h: 40, c: ORANGE, dot: true, dc: DOT_ORANGE },
+  { x: -84, h: 48, c: BLUE, dot: true, dc: DOT_BLUE },
+  { x: -56, h: 72, c: YELLOW, dot: false },
+  { x: -28, h: 96, c: BLUE, dot: true, dc: DOT_BLUE },
+  { x: 0, h: 120, c: YELLOW, dot: false },
+  { x: 28, h: 88, c: BLUE, dot: true, dc: DOT_YELLOW },
+  { x: 56, h: 64, c: YELLOW, dot: false },
+  { x: 84, h: 40, c: BLUE, dot: true, dc: DOT_BLUE },
 ];
 
 function pillLayer(bar, idx, op, anim) {
@@ -104,7 +104,7 @@ function pillLayer(bar, idx, op, anim) {
             { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [10, 10] } },
             {
               ty: "fl",
-              c: { a: 0, k: dc || DOT_ORANGE },
+              c: { a: 0, k: dc || DOT_BLUE },
               o: { a: 0, k: 100 },
             },
             {

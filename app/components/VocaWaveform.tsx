@@ -5,19 +5,19 @@ import type { ConversationState } from "@/app/types/voca";
 
 type BarConfig = {
   height: number;
-  variant: "orange" | "red";
+  variant: "blue" | "yellow";
   dot?: boolean;
   delay: number;
 };
 
 const BARS: BarConfig[] = [
-  { height: 36, variant: "orange", dot: true, delay: 0 },
-  { height: 52, variant: "red", delay: 0.08 },
-  { height: 68, variant: "orange", dot: true, delay: 0.16 },
-  { height: 88, variant: "red", delay: 0.04 },
-  { height: 72, variant: "orange", dot: true, delay: 0.12 },
-  { height: 48, variant: "red", delay: 0.2 },
-  { height: 32, variant: "orange", dot: true, delay: 0.1 },
+  { height: 36, variant: "blue", dot: true, delay: 0 },
+  { height: 52, variant: "yellow", delay: 0.08 },
+  { height: 68, variant: "blue", dot: true, delay: 0.16 },
+  { height: 88, variant: "yellow", delay: 0.04 },
+  { height: 72, variant: "blue", dot: true, delay: 0.12 },
+  { height: 48, variant: "yellow", delay: 0.2 },
+  { height: 32, variant: "blue", dot: true, delay: 0.1 },
 ];
 
 type VocaWaveformProps = {
