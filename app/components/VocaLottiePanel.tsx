@@ -1,5 +1,6 @@
 "use client";
 
+import TalkingLabsLogo from "@/app/components/TalkingLabsLogo";
 import VocaWaveform from "@/app/components/VocaWaveform";
 import type { ConversationState } from "@/app/types/voca";
 
@@ -34,7 +35,7 @@ export default function VocaLottiePanel({
       aria-live="polite"
       aria-label="voca voice companion"
     >
-      <p className="voca-wordmark mb-2">voca</p>
+      <TalkingLabsLogo className="mb-2" size={64} />
       {accentLabel && (
         <p className="voca-hint mb-6 text-[10px] tracking-[0.2em] uppercase">
           {accentLabel}

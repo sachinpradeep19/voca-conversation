@@ -1,5 +1,6 @@
 "use client";
 
+import TalkingLabsLogo from "@/app/components/TalkingLabsLogo";
 import type { Accent } from "@/app/types/voca";
 
 type AccentPickerScreenProps = {
@@ -20,7 +21,9 @@ export default function AccentPickerScreen({
       }`}
     >
       <section className="voca-glass voca-accent-card w-full max-w-md px-6 py-10 sm:px-10">
-        <p className="voca-wordmark mb-2 text-center">voca</p>
+        <div className="mb-2 flex justify-center">
+          <TalkingLabsLogo size={64} />
+        </div>
         <h1 className="mb-2 text-center text-lg font-medium tracking-wide voca-title">
           choose your voice
         </h1>

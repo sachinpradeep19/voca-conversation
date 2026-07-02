@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "voca — voice companion",
   description:
     "A premium voice-first AI companion powered by Vapi. Speak naturally with voca.",
+  icons: {
+    icon: "/talkinglabs-logo.png",
+    apple: "/talkinglabs-logo.png",
+  },
 };
 
 export default function RootLayout({

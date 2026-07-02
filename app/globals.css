@@ -67,6 +67,12 @@ body {
   min-height: min(72vh, 640px);
 }
 
+.voca-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
 .voca-wordmark {
   font-size: 0.75rem;
   font-weight: 500;
